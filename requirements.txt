@@ -1,0 +1,22 @@
+# AI-Powered Resume Analyzer - Dependencies
+
+# Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+Werkzeug==3.0.1
+
+# NLP Libraries
+spacy==3.7.2
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.0/en_core_web_sm-3.7.0-py3-none-any.whl
+
+# Document Processing
+PyPDF2==3.0.1
+python-docx==1.1.0
+pdfplumber==0.10.3
+
+# Data Processing
+numpy==1.26.2
+pandas==2.1.4
+
+# Additional utilities
+python-dateutil==2.8.2

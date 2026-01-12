@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 AI-Powered Resume Analyzer</h1>
+            <p class="subtitle">Analyze your resume with NLP and get instant feedback</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="card">
+                    <h2>📄 Upload Your Resume</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">📤</div>
+                            <p>Click to upload or drag and drop</p>
+                            <p class="upload-hint">Supports PDF, DOCX, TXT (Max 16MB)</p>
+                        </div>
+                    </div>
+                    <div id="fileInfo" class="file-info hidden"></div>
+                    <button id="analyzeBtn" class="btn btn-primary hidden">Analyze Resume</button>
+                </div>
+            </section>
+
+            <!-- Analysis Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="card">
+                    <h2>📊 Analysis Results</h2>
+                    
+                    <!-- ATS Score -->
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" class="score-bg"></circle>
+                                <circle cx="100" cy="100" r="90" class="score-fill" id="scoreCircle"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <div class="score-number" id="scoreNumber">0</div>
+                                <div class="score-label">ATS Score</div>
+                                <div class="score-grade" id="scoreGrade">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Score Breakdown -->
+                    <div class="score-breakdown" id="scoreBreakdown"></div>
+
+                    <!-- Skills Extracted -->
+                    <div class="skills-section">
+                        <h3>💼 Skills Detected</h3>
+                        <div id="skillsDisplay"></div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="recommendations">
+                        <h3>💡 Recommendations</h3>
+                        <ul id="recommendationsList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Matching Section -->
+            <section class="matching-section hidden" id="matchingSection">
+                <div class="card">
+                    <h2>🎯 Job Description Matching</h2>
+                    <p class="section-description">Paste a job description to see how well your resume matches</p>
+                    
+                    <textarea 
+                        id="jobDescription" 
+                        placeholder="Paste the job description here..."
+                        rows="8"
+                    ></textarea>
+                    
+                    <button id="matchBtn" class="btn btn-secondary">Calculate Match</button>
+                    
+                    <div id="matchResults" class="match-results hidden">
+                        <div class="match-score">
+                            <h3>Match Score</h3>
+                            <div class="match-percentage" id="matchPercentage">0%</div>
+                            <div class="match-level" id="matchLevel">-</div>
+                        </div>
+                        
+                        <div class="match-details">
+                            <div class="match-column">
+                                <h4>✅ Matched Keywords</h4>
+                                <div id="matchedKeywords" class="keyword-list"></div>
+                            </div>
+                            
+                            <div class="match-column">
+                                <h4>❌ Missing Keywords</h4>
+                                <div id="missingKeywords" class="keyword-list"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="match-recommendations">
+                            <h4>📝 Matching Recommendations</h4>
+                            <ul id="matchRecommendations"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with NLP & Machine Learning • AI-Powered Resume Analysis</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Analyzing your resume...</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
