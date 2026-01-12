@@ -294,4 +294,4 @@ For questions or feedback about this project, please reach out through your pref
 
 ---
 
-**Built with ❤️ using Python, Flask, spaCy, and Modern Web Technologies**
+
